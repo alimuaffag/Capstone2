@@ -1,0 +1,29 @@
+package sprinboot.thabatfinancesystem.Repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import sprinboot.thabatfinancesystem.Model.SavingTransaction;
+
+import java.time.LocalDate;
+import java.util.List;
+
+public interface SavingTransactionRepository extends JpaRepository<SavingTransaction, Integer> {
+
+    SavingTransaction findTransactionById(Integer id);
+
+
+    @Query("SELECT t FROM SavingTransaction t " +
+            "WHERE t.budgetId = :budgetId " +
+            "AND t.createdDate BETWEEN :start AND :end ")
+    List<SavingTransaction> getCategoryExpensesThisMonth(Integer budgetId, LocalDate start, LocalDate end);
+
+    @Query("SELECT SUM(t.amount) FROM SavingTransaction t " +
+            "WHERE t.userId =:userId AND " +
+            "t.createdDate BETWEEN :start And :end")
+    Double getTotalAmountByTypeThisMonth(Integer userId, LocalDate start, LocalDate end);
+
+    List<SavingTransaction> findByBudgetIdAndCreatedDateBetween(Integer budgetId, LocalDate start, LocalDate end);
+
+    List<SavingTransaction> findTransactionsByUserId(Integer userId);
+
+}
